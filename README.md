@@ -11,6 +11,8 @@ Acting like an orchestrated team of specialized agents, it handles outline gener
   <img src="assets/overview.png" alt="PaperOrchestra Overview" width="90%"/>
 </div>
 
+> **Windows:** guía de instalación y uso en español, con instalador de doble clic: [INSTALAR_WINDOWS.md](INSTALAR_WINDOWS.md).
+
 ## Key Features
 
 - **Multi-Agent Pipeline**: Orchestrates specialized agents (Outline, Literature Review, Section Writing, Content Refinement, Plotting) for end-to-end paper generation.

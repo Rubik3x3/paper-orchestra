@@ -1,0 +1,2 @@
+Ejemplo de materiales tomado de un paper real de CVPR 2025 (incluido en el repo original de Google).
+Sirve para probar que la instalacion funciona. Ojo: generar un paper consume la API de Gemini y tiene costo.

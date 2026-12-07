@@ -362,7 +362,7 @@ def handle_live_execution(
                         "--plotting_model_name",
                         selected_model,
                         "--image_model_name",
-                        "gemini-3-pro-image-preview",
+                        os.getenv("IMAGE_MODEL_NAME", "gemini-3-pro-image-preview"),
                     ]
                 )
 
@@ -376,11 +376,14 @@ def handle_live_execution(
                 figures_list,
             ):
                 try:
-                    libc = ctypes.CDLL(None)
-                    process_set_parent_death_signal = 1
+                    # prctl only exists on Linux; on Windows/macOS the child is not tied to Streamlit.
+                    set_death_signal = None
+                    if sys.platform.startswith("linux"):
+                        libc = ctypes.CDLL(None)
+                        process_set_parent_death_signal = 1
 
-                    def set_death_signal():
-                        libc.prctl(process_set_parent_death_signal, signal.SIGKILL)
+                        def set_death_signal():
+                            libc.prctl(process_set_parent_death_signal, signal.SIGKILL)
 
                     os.makedirs(run_directory, exist_ok=True)
                     raw_materials_directory = os.path.join(
